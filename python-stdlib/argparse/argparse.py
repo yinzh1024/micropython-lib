@@ -3,7 +3,10 @@ Minimal and functional version of CPython's argparse module.
 """
 
 import sys
-from collections import namedtuple
+try:
+    from ucollections import namedtuple
+except ImportError:
+    from collections import namedtuple
 
 
 class _ArgError(BaseException):
